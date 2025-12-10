@@ -1,0 +1,286 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Pendaftaran;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
+
+
+class FormController extends Controller
+{
+    
+    public function form1($id = null)
+    {
+        $pendaftaran = $id ? Pendaftaran::findOrFail($id) : null;
+        return view('form1', compact('pendaftaran'));
+    }
+    
+    // form1 (Create)
+    public function storeForm1(Request $request)
+    {
+        $data = $request->validate([
+            'nama_lengkap' => 'required|string|max:255',
+            'tempat_lahir' => 'required|string|max:255',
+            'tanggal_lahir' => 'required|date',
+            'jenis_kelamin' => ['required', Rule::in(['Laki-laki','Perempuan'])],
+            'jenjang' => 'required',
+            'alamat' => 'required|string',
+        ]);
+
+       // Jika ID dikirim → update
+        if ($request->id) {
+            $pendaftaran = Pendaftaran::findOrFail($request->id);
+            $pendaftaran->update($data);
+        } else {
+            // Create baru
+            $pendaftaran = Pendaftaran::create($data);
+
+            //Default Status(diproses)
+            $pendaftaran->status = 'Diproses'; // default
+            
+            // ------ GENERATE UNIQUE CODE ------
+            // 1. Mapping jenjang ke prefix
+            $prefix = strtolower(str_replace('-', '', $pendaftaran->jenjang)); 
+            // TK-A => tka, SD-1 => sd1
+
+            // 2. Tahun ajaran otomatis
+            $year = date('y'); // contoh 25
+            $nextYear = $year + 1;
+            $periode = $year . $nextYear; // 2526
+
+            // 3. ID dengan 3 digit
+            $idFormatted = str_pad($pendaftaran->id, 3, '0', STR_PAD_LEFT);
+
+            // 4. Gabungkan
+            $uniqueCode = "{$prefix}-{$periode}-{$idFormatted}";
+
+            // Simpan
+            $pendaftaran->unique_code = $uniqueCode;
+            $pendaftaran->save();
+        }
+
+        return redirect()->route('form2', $pendaftaran->id);
+
+    }
+
+    // form2 (step 2)
+    public function form2($id)
+    {
+        $pendaftaran = Pendaftaran::findOrFail($id);
+        return view('form2', compact('pendaftaran'));
+    }
+
+    // simpan form2 (Update partial)
+    public function storeForm2(Request $request, $id)
+    {
+        $pendaftaran = Pendaftaran::findOrFail($id);
+
+        $data = $request->validate([
+            'no_kartu_keluarga' => 'required|digits_between:6,20',
+            'nama_ayah' => 'required|string|max:255',
+            'nama_ibu' => 'required|string|max:255',
+            'no_tlp' => 'required|string|max:15',
+        ]);
+
+        $pendaftaran->update($data);
+
+        return redirect()->route('form3', $pendaftaran->id);
+    }
+
+    // form3 (file uploads)
+    public function form3($id)
+    {
+        $pendaftaran = Pendaftaran::findOrFail($id);
+        return view('form3', compact('pendaftaran'));
+    }
+
+    public function storeForm3(Request $request, $id)
+    {
+        $pendaftaran = Pendaftaran::findOrFail($id);
+
+        $rules = [
+            'akte_kelahiran' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'kartu_keluarga' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'ktp_ayah'       => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'ktp_bunda'      => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'pas_photo'      => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'surat_sehat'    => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'surat_pindah'   => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+        ];
+
+
+        $validated = $request->validate($rules);
+
+        $uploads = ['akte_kelahiran', 'kartu_keluarga', 'ktp_ayah', 'ktp_bunda', 'pas_photo', 'surat_sehat', 'surat_pindah'];
+
+        foreach ($uploads as $file) {
+            if ($request->hasFile($file)) {
+                // hapus file lama kalau ada
+                if ($pendaftaran->$file) {
+                    Storage::disk('public')->delete($pendaftaran->$file);
+                }
+                $path = $request->file($file)->store('uploads/pendaftaran_'.$pendaftaran->id, 'public');
+                $pendaftaran->$file = $path;
+            }
+        }
+
+        $pendaftaran->save();
+
+        return redirect()->route('form4', $pendaftaran->id);
+    }
+
+    // form4 (bukti pembayaran)
+    public function form4($id)
+    {
+        $pendaftaran = Pendaftaran::findOrFail($id);
+        return view('form4', compact('pendaftaran'));
+    }
+
+    public function storeForm4(Request $request, $id)
+    {
+        $pendaftaran = Pendaftaran::findOrFail($id);
+
+        $request->validate([
+            'bukti_pembayaran' => 'nullable|file|mimes:jpg,jpeg,png|max:2048',
+        ]);
+
+        if ($request->hasFile('bukti_pembayaran')) {
+            if ($pendaftaran->bukti_pembayaran) {
+                Storage::disk('public')->delete($pendaftaran->bukti_pembayaran);
+            }
+            $path = $request->file('bukti_pembayaran')->store('pembayaran/pendaftaran_'.$pendaftaran->id, 'public');
+            $pendaftaran->bukti_pembayaran = $path;
+        }
+
+        $pendaftaran->save();
+
+        return redirect()->route('form6', $pendaftaran->id);
+    }
+
+    // SHOW detail (Read single)
+    public function form6($id)
+    {
+        $pendaftaran = Pendaftaran::findOrFail($id);
+        return view('form6', compact('pendaftaran'));
+    }
+
+
+    public function dataPendaftar(Request $request, $status = null)
+    {
+        $query = Pendaftaran::query();
+
+        // FILTER STATUS (diproses, diterima, ditolak, semua)
+        if ($status !== null && $status !== 'semua') {
+            $query->where('status', ucfirst($status));
+        }
+
+        // FILTER SEARCH
+        if ($request->search) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_lengkap', 'like', "%$search%")
+                ->orWhere('unique_code', 'like', "%$search%");
+            });
+        }
+
+        $pendaftaran = $query->orderBy('created_at', 'desc')->get();
+
+        return view('admin.dataPendaftar', [
+            'pendaftaran' => $pendaftaran,
+            'status' => $status,
+            'search' => $request->search,
+        ]);
+    }
+
+
+    // READ SINGLE (lihat detail)
+    public function lihatDetail($id)
+    {
+        $pendaftaran = Pendaftaran::findOrFail($id);
+        return view('admin.lihatDetail', compact('pendaftaran'));
+    }
+
+    // EDIT FORM (update data)
+    public function edit($id)
+    {
+        $pendaftaran = Pendaftaran::findOrFail($id);
+        return view('admin.editPendaftar', compact('pendaftaran'));
+    }
+
+    // UPDATE DATA
+    public function update(Request $request, $id)
+    {
+        $pendaftaran = Pendaftaran::findOrFail($id);
+
+        $data = $request->validate([
+            'nama_lengkap' => 'required|string|max:255',
+            'tempat_lahir' => 'required|string|max:255',
+            'tanggal_lahir' => 'required|date',
+            'jenis_kelamin' => 'required|string',
+            'jenjang' => 'required|string',
+            'alamat' => 'required|string',
+
+            'no_kartu_keluarga' => 'nullable|string|max:50',
+            'nama_ayah' => 'nullable|string|max:255',
+            'nama_ibu' => 'nullable|string|max:255',
+            'no_tlp' => 'nullable|string|max:15',
+
+            'status' => 'nullable|string|in:Diproses,Diterima,Ditolak',
+        ]);
+
+        // Update data text
+        $pendaftaran->update($data);
+
+        // ===== UPDATE FILE DOKUMEN =====
+        $files = [
+            'akte_kelahiran','kartu_keluarga','ktp_ayah','ktp_bunda',
+            'pas_photo','surat_sehat','surat_pindah','bukti_pembayaran'
+        ];
+
+        foreach ($files as $file) {
+            if($request->hasFile($file)){
+                // Delete old file
+                if($pendaftaran->$file){
+                    Storage::disk('public')->delete($pendaftaran->$file);
+                }
+                // Upload new file
+                $path = $request->file($file)
+                    ->store('uploads/pendaftaran_'.$pendaftaran->id, 'public');
+
+                $pendaftaran->$file = $path;
+            }
+        }
+
+        $pendaftaran->save();
+
+        return redirect()->route('admin.dataPendaftar')
+                        ->with('success', 'Data berhasil diperbarui!');
+    }
+
+
+    // DELETE DATA
+    public function destroy($id)
+    {
+        $pendaftaran = Pendaftaran::findOrFail($id);
+
+        // hapus semua file terkait (optional)
+        $files = [
+            'akte_kelahiran','kartu_keluarga','ktp_ayah','ktp_bunda',
+            'pas_photo','surat_sehat','surat_pindah','bukti_pembayaran'
+        ];
+
+        foreach ($files as $file) {
+            if ($pendaftaran->$file) {
+                Storage::disk('public')->delete($pendaftaran->$file);
+            }
+        }
+
+        $pendaftaran->delete();
+
+        return redirect()->route('admin.dataPendaftar')
+                        ->with('success', 'Data berhasil dihapus!');
+    }
+}

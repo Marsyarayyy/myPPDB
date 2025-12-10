@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPDB Misbahussudur</title>
+    @vite('resources/css/app.css')
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="relative w-full min-h-[2318px] bg-[#72BF78]">
+      <header class="w-full h-[130px] bg-[#72BF78] flex flex-row flex-wrap justify-between items-center content-start px-[30px] py-[30px] gap-[132px]
+        
+        sticky top-0 z-50 shadow-xl"> <div class="flex flex-row items-center p-0 gap-[10px] w-[286px] h-[65px] flex-none order-0 flex-grow-0">
+        <div class="relative w-[65px] h-[65px] flex-none order-0 flex-grow-0">
+            <div class="absolute w-[65px] h-[65px] left-0 top-0 rounded-full bg-white"></div>
+            <img src="{{ Vite::asset('resources/img/logo-misbah.png') }}" alt="Logo" class="absolute w-[53px] h-[50px] left-[6px] top-[5px]">
+        </div>
+        <p class="w-[211px] h-[24px] font-['Inter'] font-extrabold text-[20px] leading-6 text-white flex-none order-1 flex-grow-0">
+            PPDB Misbahussudur
+        </p>
+    </div>
+
+    <div class="flex flex-col items-start p-[10px] gap-[10px] w-[523px] h-[68px] flex-none order-1 flex-grow-0">
+        <nav class="flex flex-row items-center p-0 gap-[40px] w-full h-[48px] flex-none order-0 self-stretch flex-grow-0">
+            
+            <a href="#" class="flex flex-row justify-center items-center px-[10px] py-[12px] gap-[10px] w-auto h-[48px] flex-none order-0 flex-grow-0
+                    transition-all duration-300 relative group">
+                <span class="font-['Inter'] font-bold text-[20px] leading-6 text-center text-white 
+                        transition-all duration-300 transform 
+                        group-hover:text-[#1F9254] group-hover:scale-[1.1] group-hover:-translate-y-px">
+                    Beranda
+                </span>
+            </a>
+            
+            <a href="#" class="flex flex-row justify-center items-center px-[10px] py-[12px] gap-[10px] w-auto h-[48px] flex-none order-1 flex-grow-0
+                    transition-all duration-300 relative group">
+                <span class="font-['Inter'] font-bold text-[20px] leading-6 text-center text-white
+                        transition-all duration-300 transform 
+                        group-hover:text-[#1F9254] group-hover:scale-[1.1] group-hover:-translate-y-px">
+                    Syarat
+                </span>
+            </a>
+            
+            <a href="#" class="flex flex-row justify-center items-center px-[10px] py-[12px] gap-[10px] w-auto h-[48px] flex-none order-2 flex-grow-0
+                    transition-all duration-300 relative group">
+                <span class="font-['Inter'] font-bold text-[20px] leading-6 text-center text-white
+                        transition-all duration-300 transform 
+                        group-hover:text-[#1F9254] group-hover:scale-[1.1] group-hover:-translate-y-px">
+                    Panduan
+                </span>
+            </a>
+            
+            <a href="#" class="flex flex-row justify-center items-center px-[10px] py-[12px] gap-[10px] w-auto h-[48px] flex-none order-3 flex-grow-0
+                    transition-all duration-300 relative group">
+                <span class="font-['Inter'] font-bold text-[20px] leading-6 text-center text-white
+                        transition-all duration-300 transform 
+                        group-hover:text-[#1F9254] group-hover:scale-[1.1] group-hover:-translate-y-px">
+                    Kontak
+                </span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+      <div class="absolute h-[396.15px] left-[66px] right-[64px] top-[221px] flex flex-row flex-wrap items-center justify-between content-end p-0 gap-x-[80px] gap-y-[30px]">
+          <div class="flex flex-col items-start p-0 gap-[40px] w-full max-w-[642.5px] h-[324px] flex-none order-0 flex-grow">
+              <div class="flex flex-col items-start p-0 gap-[20px] w-full h-[230px] flex-none order-0 self-stretch flex-grow-0">
+                  <h1 class="w-full h-[120px] font-['Inter'] font-black text-[50px] leading-[120%] text-white flex items-center flex-none order-0 self-stretch flex-grow-0">
+                      PPDB ONLINE SDIT & TKIT 2024/2025
+                  </h1>
+                  <p class="w-full h-[90px] font-['Inter'] font-medium text-[20px] leading-[150%] text-white flex-none order-1 self-stretch flex-grow-0">
+                      Selamat datang, Ayah dan Bunda! <br>Yuk, segera daftarkan putra dan putrinya sebagai peserta didik di sekolah kami dengan mengisi formulir pendaftaran.
+                  </p>
+              </div>
+              <div class="flex flex-row items-center p-0 gap-[27px] w-full h-[48px] flex-none order-1 self-stretch flex-grow-0">
+    
+    <a href="/pendaftaran" class="flex flex-row justify-center items-center px-[16px] py-[12px] gap-[10px] w-[301px] h-[48px] 
+            bg-white shadow-lg rounded-[10px] flex-none order-0 flex-grow-0 
+            transition duration-300 
+            hover:bg-gray-100 hover:shadow-xl hover:scale-[1.02]">
+        
+        <span class="w-[159px] h-[24px] font-['Inter'] font-bold text-[20px] leading-6 text-center text-[#72BF78] flex-none order-0 flex-grow-0">
+            Daftar Sekarang
+        </span>
+    </a>
+    
+    <a href="/syarat" class="flex flex-row justify-center items-center px-[16px] py-[12px] gap-[10px] w-[301px] h-[48px] 
+            border border-white rounded-[10px] flex-none order-1 flex-grow-0 
+            transition duration-300 
+            hover:bg-white/10 hover:border-2 hover:border-white hover:scale-[1.02]">
+        
+        <span class="w-[189px] h-[24px] font-['Inter'] font-bold text-[20px] leading-6 text-center text-white flex-none order-0 flex-grow-0">
+            Syarat Pendaftaran
+        </span>
+    </a>
+    
+</div>
+          </div>
+          <img src="{{ Vite::asset('resources/img/gambar.png') }}" alt="Gambar Siswa" class="w-full max-w-[642.5px] h-[407.25px] object-cover flex-none order-1 flex-grow">
+      </div>
+
+      <div class="absolute left-0 right-0 top-[708px] w-full px-4 z-10"> 
+        <div class="box-border flex flex-col items-center p-0 gap-0 
+                h-[117px] w-full max-w-2xl mx-auto py-[20px] 
+               bg-white/95 backdrop-blur-sm border border-solid border-[#72BF78]/50 
+                rounded-2xl shadow-2xl shadow-[#72BF78]/60 
+                transition-all duration-300 hover:shadow-2xl hover:shadow-[#72BF78]">
+        
+          <p class="w-full h-[36px] font-['Inter'] font-semibold text-[25px] leading-[144%] text-center 
+                    text-[#929292] flex-none order-0 self-stretch">
+              Pendaftaran Dibuka
+          </p>
+          
+          <p class="w-full h-[41px] font-['Inter'] font-bold text-[22px] leading-[180%] text-center 
+                    text-[#1F9254] flex-none order-1 self-stretch">
+              1 Agustus - 15 September 2025
+          </p>
+        </div>
+      </div>  
+
+      <div class="absolute h-[600px] left-0 right-0 top-[767px] bg-white flex justify-center items-start pt-[180px]">
+        <div class="flex flex-row gap-[130px] items-start mx-auto">
+            <a href="/cek-status" class="group flex flex-col items-center p-8 gap-3 w-72 h-auto 
+                    bg-white rounded-xl shadow-lg cursor-pointer transition-all duration-300 
+                    hover:shadow-2xl hover:-translate-y-2">
+                
+                <div class="w-[184px] h-[184px] flex justify-center items-center text-[#72BF78]">
+                    <img src="{{ Vite::asset('resources/img/img-cekstatus.png') }}" alt="Cek Status Icon" 
+                        class="w-full h-full object-contain">
+                </div>
+                
+                <p class="w-full font-['Inter'] font-bold text- 2xl text-center text-[#72BF78]
+                          group-hover:text-[#1F9254] transition-colors duration-300">
+                    Cek Status
+                </p>
+            </a>
+
+            <a href="/daftar-ulang" class="group flex flex-col items-center p-8 gap-3 w-72 h-auto 
+                    bg-white rounded-xl shadow-lg cursor-pointer transition-all duration-300 
+                    hover:shadow-2xl hover:-translate-y-2">
+                
+                <div class="w-[184px] h-[184px] flex justify-center items-center">
+                    <img src="{{ Vite::asset('resources/img/img-daftarulang.png') }}" alt="Daftar Ulang Icon" 
+                        class="w-[140px] h-[140px] object-contain">
+                </div>
+                
+                <p class="w-full font-['Inter'] font-bold text-2xl text-center text-[#72BF78] 
+                          group-hover:text-[#1F9254] transition-colors duration-300">
+                    Daftar Ulang
+                </p>
+            </a>
+        </div>
+      </div>
+
+      <div class="absolute h-[545px] left-0 right-0 top-[1367px] bg-white">
+          <div class="flex flex-col items-start p-0 gap-[5px] absolute h-[393px] left-[64px] right-[64px] top-[calc(50%_-_393px/2_+_1px)]">
+              <div class="flex flex-row items-center px-[10px] py-[12px] gap-[10px] w-full h-[88px] flex-none order-0 self-stretch flex-grow-0">
+                  <h2 class="w-full h-[64px] font-['Inter'] font-extrabold text-[40px] leading-[160%] text-[#1F9254] flex-none order-0 flex-grow">
+                      Syarat Pendaftaran
+                  </h2>
+              </div>
+              <div class="flex flex-col items-center p-0 px-[15px] gap-[8px] w-full h-[300px] flex-none order-1 self-stretch flex-grow-0">
+                  {{-- List items --}}
+                  @php
+                      $requirements = [
+                          'Scan Akte Kelahiran',
+                          'Scan Kartu Keluarga',
+                          'Scan KTP Ayah & Bunda',
+                          'Pas Photo Berwarna 3 x 4',
+                          'Scan Surat Keterangan Berbadan Sehat dari Dokter',
+                          'Khusus Untuk Siswa Pindahan : Scan Surat Pindah Sekolah',
+                          'Melunasi Uang DPP Selambatnya Bulan September 2024'
+                      ];
+                  @endphp
+                  @foreach($requirements as $index => $req)
+                      <div class="flex flex-row items-center p-0 gap-[15px] w-full h-[36px] flex-none order-{{ $index }} self-stretch flex-grow-0">
+                          <div class="relative w-[24px] h-[24px] flex-none order-0 flex-grow-0">
+                              <span class="text-[#72BF78] text-xl absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2">&#10003;</span>
+                          </div>
+                          <p class="w-full h-[36px] font-['Inter'] font-medium text-[20px] leading-[180%] text-[#929292] flex-none order-1 flex-grow">
+                              {{ $req }}
+                          </p>
+                      </div>
+                  @endforeach
+              </div>
+          </div>
+      </div>
+
+      <footer class="absolute h-[321px] left-[64px] right-[64px] top-[1960px] flex flex-col items-start p-0 gap-[50px]">
+          <div class="flex flex-row flex-wrap items-start content-start p-0 gap-[20px] w-full h-[246px] flex-none order-0 self-stretch flex-grow-0">
+              <div class="flex flex-col items-start p-0 gap-[10px] w-[313px] h-[246px] flex-none order-0 flex-grow-0">
+                  <div class="relative w-[123px] h-[121px] flex-none order-0 flex-grow-0">
+                      <div class="absolute w-[120px] h-[120px] left-0 top-0 rounded-full bg-white"></div>
+                      <img src="{{ Vite::asset('resources/img/logo-misbah2.png') }}" alt="Logo" class="absolute w-[90px] h-[86px] left-[16px] top-[14px]">
+                  </div>
+                  <div class="flex flex-col items-start p-0 gap-[20px] w-full h-[115px] flex-none order-1 self-stretch flex-grow-0">
+                      <p class="w-full h-[45px] font-['Inter'] font-bold text-[25px] leading-[180%] text-white flex-none order-0 self-stretch flex-grow-0">
+                          Kontak Kami
+                      </p>
+                      <div class="flex flex-col items-start p-0 w-full h-[50px] flex-none order-1 self-stretch flex-grow-0 text-white text-[14px] leading-[180%]">
+                          <p class="w-full h-[25px] font-['Inter'] font-normal flex-none order-0 self-stretch flex-grow-0">
+                              Kontak Daycare dan PG:  <a href="tel:0895704271251" class="hover:underline">0895-7042-71251</a>
+                          </p>
+                          <p class="w-full h-[25px] font-['Inter'] font-normal flex-none order-1 self-stretch flex-grow-0">
+                              Kontak TKIT dan SDIT: <a href="tel:089606031234" class="hover:underline">0896-0603-1234</a>
+                          </p>
+                      </div>
+                  </div>
+              </div>
+
+              <div class="flex flex-col items-start p-0 gap-[20px] w-[646px] h-[243px] flex-none order-1 flex-grow-0">
+                  <p class="w-full h-[45px] font-['Inter'] font-bold text-[25px] leading-[180%] text-white flex-none order-0 self-stretch flex-grow-0">
+                      Informasi Sekolah
+                  </p>
+                  <div class="flex flex-col items-start p-0 w-[606px] h-[79px] flex-none order-1 flex-grow-0 text-white leading-[180%]">
+                      <p class="w-full h-[29px] font-['Inter'] font-bold text-[16px] flex-none order-0 self-stretch flex-grow-0">
+                          Daycare & PG Misbaahussuduur
+                      </p>
+                      <address class="w-full h-[50px] font-['Inter'] font-normal text-[14px] not-italic flex-none order-1 self-stretch flex-grow-0">
+                          Perumahan Puri Arsama, Blk. A No.1-2, Jatimulya, Kec. Cilodong, Kota Depok, Jawa Barat 16414
+                      </address>
+                  </div>
+                  <div class="flex flex-col items-start p-0 w-full h-[79px] flex-none order-2 self-stretch flex-grow-0 text-white leading-[180%]">
+                      <p class="w-full h-[29px] font-['Inter'] font-bold text-[16px] flex-none order-0 self-stretch flex-grow-0">
+                          TKIT & SDIT Misbaahussuduur
+                      </p>
+                      <address class="w-full h-[50px] font-['Inter'] font-normal text-[14px] not-italic flex-none order-1 self-stretch flex-grow-0">
+                          Jl. Perumahan Taman Raya Citayam No.12012 Blok E 4-5/9, Rw. Panjang, Kecamatan Bojonggede, Kabupaten Bogor, Jawa Barat 16920
+                      </address>
+                  </div>
+              </div>
+
+              <div class="flex flex-col items-start p-0 gap-[20px] w-[313px] h-[89px] flex-none order-2 flex-grow-0">
+                  <p class="w-full h-[45px] font-['Inter'] font-bold text-[25px] leading-[180%] text-white flex-none order-0 self-stretch flex-grow-0">
+                      Social Media
+                  </p>
+                  <div class="flex flex-row items-start p-0 gap-[10px] w-[92px] h-[24px] flex-none order-1 flex-grow-0">
+                      {{-- Icon 1: Instagram --}}
+                      <a href="#" class="w-[24px] h-[24px] hover:opacity-80 transition duration-150">
+                          <img src="{{ Vite::asset('resources/img/ig.png') }}" alt="Instagram Icon" class="w-full h-full object-contain">
+                      </a>
+                      
+                      {{-- Icon 2: Facebook --}}
+                      <a href="#" class="w-[24px] h-[24px] hover:opacity-80 transition duration-150">
+                          <img src="{{ Vite::asset('resources/img/fb.png') }}" alt="Facebook Icon" class="w-full h-full object-contain">
+                      </a>
+                      
+                      {{-- Icon 3: YouTube --}}
+                      <a href="#" class="w-[24px] h-[24px] hover:opacity-80 transition duration-150">
+                          <img src="{{ Vite::asset('resources/img/yt.png') }}" alt="YouTube Icon" class="w-full h-full object-contain">
+                      </a>
+                  </div>
+              </div>
+          </div>
+
+          <div class="flex flex-row flex-wrap justify-center items-center content-center p-0 gap-[10px] w-full h-[25px] flex-none order-1 self-stretch flex-grow-0">
+              <p class="w-[250px] h-[25px] font-['Inter'] font-normal text-[14px] leading-[180%] text-center text-white flex-none order-0 flex-grow-0">
+                  Dashboard PPDB by Marsyarh ©2025
+              </p>
+          </div>
+      </footer>
+  </div>
+
+</body>
+</html> 
+
+
+<!-- BEFORE - DASHBOARD -->
+ @extends('layouts.app')
+
+@section('content')
+<div class="space-y-6">
+
+    @php
+    $steps = [
+        ['title' => 'Isi Formulir', 'icon' => 'v-1', 'active' => true],
+        ['title' => 'Verifikasi', 'icon' => 'v-2', 'active' => false],
+        ['title' => 'Cetak Kartu', 'icon' => 'v-3', 'active' => false],
+        ['title' => 'Daftar Ulang', 'icon' => 'v-4', 'active' => false],
+    ];
+
+    $statusMap = [
+        'Diterima' => 'bg-green-100 text-green-700',
+        'Diproses' => 'bg-yellow-100 text-yellow-700',
+        'Ditolak'  => 'bg-red-100 text-red-700',
+    ];
+    @endphp
+
+    <!-- Step Button -->
+    <div class="flex gap-4 items-center">
+        @foreach($steps as $step)
+            <x-step-button :title="$step['title']" :active="$step['active']" :icon="$step['icon']" />
+        @endforeach
+    </div>
+
+    <!-- Card berisi tabel -->
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
+        
+        <!-- Button Cetak -->
+        <div class="flex justify-end items-center mb-4 pb-3">
+            <x-menu-button 
+            href="#" 
+            variant="default">
+            Cetak 
+            </x-menu-button>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+            <table class="w-full border border-gray-200 rounded-lg text-sm text-gray-700">
+                <thead>
+                    <tr class="bg-gray-50 text-gray-600 text-left">
+                        <th class="px-4 py-3 border-b border-gray-200">No</th>
+                        <th class="px-4 py-3 border-b border-gray-200">Nama Lengkap</th>
+                        <th class="px-4 py-3 border-b border-gray-200">Jenis Kelamin</th>
+                        <th class="px-4 py-3 border-b border-gray-200">Jenjang</th>
+                        <th class="px-4 py-3 border-b border-gray-200">Created Date</th>
+                        <th class="px-4 py-3 border-b border-gray-200">Status</th>
+                        <th class="px-4 py-3 border-b border-gray-200">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @for ($i = 1; $i <= 6; $i++)
+                        @php
+                            $status = $i % 3 == 0 ? 'Diterima' : ($i % 3 == 1 ? 'Diproses' : 'Ditolak');
+                        @endphp
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-4 py-3 border-b border-gray-100 font-inter text-[16px]">{{ $i }}</td>
+                            <td class="px-4 py-3 border-b border-gray-100 font-inter text-[16px]">Nama Lengkap {{ $i }}</td>
+                            <td class="px-4 py-3 border-b border-gray-100 font-inter text-[16px]">{{ $i % 2 == 0 ? 'Perempuan' : 'Laki-laki' }}</td>
+                            <td class="px-4 py-3 border-b border-gray-100 font-inter text-[16px]">SMP</td>
+                            <td class="px-4 py-3 border-b border-gray-100 font-inter text-[16px]">2025-09-29</td>
+                            <td class="px-4 py-3 border-b border-gray-100">
+                                <span class="px-3 py-1 font-inter text-[16px] rounded-full {{ $statusMap[$status] }}">
+                                    {{ $status }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 border-b border-gray-100">
+                                <div class="flex items-center gap-2">
+                                    <!-- Lihat -->
+                                    <a href="#" class="w-[50px] h-[40px] rounded-[5px] bg-[#449EB5] flex items-center justify-center" title="Lihat">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                          <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                        </svg>
+                                    </a>
+
+                                </div>
+                            </td>
+                        </tr>
+                    @endfor
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer -->
+        <div class="flex justify-between items-center mt-4 pt-3 border-t border-gray-200">
+            <div class="text-sm text-gray-500">Tampilkan 1–10 dari 100</div>
+        </div>
+    </div>
+
+</div>
+@endsection
