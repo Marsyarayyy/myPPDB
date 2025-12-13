@@ -12,8 +12,8 @@
 
         {{-- STEP NAVIGATION --}}
         <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-center font-[Inter]">
-            <x-form-step title="Biodata Peserta" :active="true" />
-            <x-form-step title="Biodata Orang Tua" icon="resources/img/arrow-right.png" />
+            <x-form-step title="Biodata Peserta"  />
+            <x-form-step title="Biodata Orang Tua" :active="true" icon="resources/img/arrow-right.png" />
             <x-form-step title="Upload Berkas" icon="resources/img/arrow-right.png" />
             <x-form-step title="Upload Biaya Formulir" icon="resources/img/arrow-right.png" />
         </div>

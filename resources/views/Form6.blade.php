@@ -25,7 +25,7 @@
                     Selamat! Pendaftaran Berhasil
                 </h2>
                 <p class="text-gray-600 text-sm sm:text-base max-w-sm">
-                    Simpan dan salin nomor registrasi Anda untuk verifikasi lebih lanjut.
+                    Simpan dan salin nomor Pendaftaran anda untuk verifikasi lebih lanjut.
                 </p>
             </div>
 
@@ -47,11 +47,6 @@
 
             {{-- BUTTONS --}}
             <div class="flex flex-col sm:flex-row gap-4 justify-center mt-6">
-                <a href="#" 
-                   class="flex justify-center items-center w-full sm:w-auto px-6 py-3 bg-[#72BF78] 
-                          text-white text-base font-medium rounded-lg hover:bg-[#5fa566] transition">
-                    Cetak Registrasi
-                </a>
                 <x-menu-button 
                     href="{{ route('dashboard') }}" 
                     variant="default" 

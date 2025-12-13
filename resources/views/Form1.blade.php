@@ -34,7 +34,8 @@
             <form method="POST" action="{{ route('form1.store') }}"  class="flex flex-col gap-6 w-full">
                 @csrf
                 
-                 <input type="hidden" name="id" value="{{ $pendaftaran->id ?? '' }}">
+                <input type="hidden" name="id" value="{{ $pendaftaran->id ?? '' }}">
+                
                 {{-- Nama Lengkap --}}
                 <div class="flex flex-col gap-2">
                     <label for="nama_lengkap" class="font-medium text-base sm:text-[16px]">

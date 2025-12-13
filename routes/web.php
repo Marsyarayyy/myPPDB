@@ -5,7 +5,7 @@
     use App\Http\Controllers\DashboardController;
     use App\Http\Controllers\DaftarUlangController;
     use App\Http\Controllers\FormController;
-    use App\Http\Controllers\Dashboard2Controller;
+    use App\Http\Controllers\CekStatusController;
 
     Route::get('/welcome', [WelcomeController::class, 'index'])->name('welcome');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -52,7 +52,14 @@
 
 
     Route::get('/form5', [DaftarUlangController::class, 'form5'])->name('form5');
-    Route::get('/admin/dashboard', [Dashboard2Controller::class, 'index'])->name('admin.dashboard');
-   
+
+    Route::get('/admin/dashboard', [FormController::class, 'total'])->name('admin.dashboard');
+
+    
+
+    Route::get('/cekStatus', [CekStatusController::class, 'index'])->name('cekStatus');
+    Route::post('/hasil', [CekStatusController::class, 'hasil'])->name('hasil');
+
+    Route::get('/bukti/{id}', [CekStatusController::class, 'bukti'])->name('bukti');
 
     

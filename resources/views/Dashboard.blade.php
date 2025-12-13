@@ -79,22 +79,12 @@
     <div class="max-w-screen-xl mx-auto flex flex-col sm:flex-row justify-center items-center gap-30 px-6">
       
       <!-- Cek Status -->
-      <a href="/cek-status"
+      <a href="/cekStatus"
         class="group flex flex-col items-center justify-center w-64 h-64 sm:w-72 sm:h-72 bg-white rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
         <img src="{{ Vite::asset('resources/img/img-cekstatus.png') }}" alt="Cek Status"
             class="w-38 h-38 object-contain">
         <p class="font-bold text-2xl text-[#72BF78] group-hover:text-[#1F9254] mt-4 text-center">
           Cek Status
-        </p>
-      </a>
-
-      <!-- Daftar Ulang -->
-      <a href="/daftar-ulang"
-        class="group flex flex-col items-center justify-center w-64 h-64 sm:w-72 sm:h-72 bg-white rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
-        <img src="{{ Vite::asset('resources/img/img-daftarulang.png') }}" alt="Daftar Ulang"
-            class="w-28 h-28 object-contain">
-        <p class="font-bold text-2xl text-[#72BF78] group-hover:text-[#1F9254] mt-4 text-center">
-          Daftar Ulang
         </p>
       </a>
 

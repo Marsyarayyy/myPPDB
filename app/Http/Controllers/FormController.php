@@ -10,14 +10,13 @@ use Illuminate\Validation\Rule;
 
 class FormController extends Controller
 {
-    
+    // ------ FORM1 ------
     public function form1($id = null)
     {
         $pendaftaran = $id ? Pendaftaran::findOrFail($id) : null;
         return view('form1', compact('pendaftaran'));
     }
     
-    // form1 (Create)
     public function storeForm1(Request $request)
     {
         $data = $request->validate([
@@ -65,14 +64,13 @@ class FormController extends Controller
 
     }
 
-    // form2 (step 2)
+    // ------ FORM2 ------
     public function form2($id)
     {
         $pendaftaran = Pendaftaran::findOrFail($id);
         return view('form2', compact('pendaftaran'));
     }
 
-    // simpan form2 (Update partial)
     public function storeForm2(Request $request, $id)
     {
         $pendaftaran = Pendaftaran::findOrFail($id);
@@ -89,7 +87,7 @@ class FormController extends Controller
         return redirect()->route('form3', $pendaftaran->id);
     }
 
-    // form3 (file uploads)
+    // ------ FORM3 (Berkas) ------
     public function form3($id)
     {
         $pendaftaran = Pendaftaran::findOrFail($id);
@@ -109,7 +107,6 @@ class FormController extends Controller
             'surat_sehat'    => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
             'surat_pindah'   => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
         ];
-
 
         $validated = $request->validate($rules);
 
@@ -131,7 +128,7 @@ class FormController extends Controller
         return redirect()->route('form4', $pendaftaran->id);
     }
 
-    // form4 (bukti pembayaran)
+    // ------ FORM4 (Bukti pembayaran) ------ 
     public function form4($id)
     {
         $pendaftaran = Pendaftaran::findOrFail($id);
@@ -159,14 +156,14 @@ class FormController extends Controller
         return redirect()->route('form6', $pendaftaran->id);
     }
 
-    // SHOW detail (Read single)
+    // ------ FORM6 (Tampil no registrasi) ------ 
     public function form6($id)
     {
         $pendaftaran = Pendaftaran::findOrFail($id);
         return view('form6', compact('pendaftaran'));
     }
 
-
+    // ------ DATA PENDAFTAR(ADMIN) ------
     public function dataPendaftar(Request $request, $status = null)
     {
         $query = Pendaftaran::query();
@@ -196,21 +193,21 @@ class FormController extends Controller
     }
 
 
-    // READ SINGLE (lihat detail)
+    // ------ LIHAT DETAIL(ADMIN) ------
     public function lihatDetail($id)
     {
         $pendaftaran = Pendaftaran::findOrFail($id);
         return view('admin.lihatDetail', compact('pendaftaran'));
     }
 
-    // EDIT FORM (update data)
+    // ------ EDIT(ADMIN) ------
     public function edit($id)
     {
         $pendaftaran = Pendaftaran::findOrFail($id);
         return view('admin.editPendaftar', compact('pendaftaran'));
     }
 
-    // UPDATE DATA
+    // ------ UPDATE(ADMIN) ------  
     public function update(Request $request, $id)
     {
         $pendaftaran = Pendaftaran::findOrFail($id);
@@ -234,7 +231,7 @@ class FormController extends Controller
         // Update data text
         $pendaftaran->update($data);
 
-        // ===== UPDATE FILE DOKUMEN =====
+        // UPDATE FILE DOKUMEN 
         $files = [
             'akte_kelahiran','kartu_keluarga','ktp_ayah','ktp_bunda',
             'pas_photo','surat_sehat','surat_pindah','bukti_pembayaran'
@@ -261,7 +258,7 @@ class FormController extends Controller
     }
 
 
-    // DELETE DATA
+    // ------ DELETE(ADMIN) ------  
     public function destroy($id)
     {
         $pendaftaran = Pendaftaran::findOrFail($id);
@@ -282,5 +279,16 @@ class FormController extends Controller
 
         return redirect()->route('admin.dataPendaftar')
                         ->with('success', 'Data berhasil dihapus!');
+    }
+
+    public function total()
+    {
+        $totalPendaftar = Pendaftaran::count();
+        $totalDiterima  = Pendaftaran::where('status', 'Diterima')->count();
+
+        return view('admin.dashboard', compact(
+            'totalPendaftar',
+            'totalDiterima',
+        ));
     }
 }

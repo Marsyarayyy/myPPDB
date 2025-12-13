@@ -27,13 +27,6 @@
         Data Pendaftaran
     </x-menu-button>
     <x-menu-button 
-        href="{{ route('admin.daftarUlang') }}" 
-        icon="resources/img/logo-papan.png" 
-        variant="large" 
-        :active="request()->routeIs('admin.daftarUlang')">
-        Siswa Daftar Ulang 
-    </x-menu-button>
-    <x-menu-button 
         href="{{ route('admin.dataMaster') }}" 
         icon="resources/img/logo-task.png" 
         variant="large" 

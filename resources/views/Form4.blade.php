@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Upload Biaya Pendaftaran - PPDB SDIT & TKIT Misbahussudur</title>
+    <title>Upload Bukti Biaya Pendaftaran - PPDB SDIT & TKIT Misbahussudur</title>
     @vite('resources/css/app.css')
 </head>
 
@@ -27,10 +27,10 @@
             {{-- Judul --}}
             <div class="space-y-2">
                 <h2 class="text-2xl sm:text-3xl font-semibold leading-tight">
-                    Upload Biaya Pendaftaran
+                    Upload Bukti Biaya Pendaftaran
                 </h2>
                 <p class="italic text-sm sm:text-base font-light">
-                    *Untuk melanjutkan pendaftaran, Anda dikenakan biaya sebesar Rp.xxx.xxx.
+                    *Untuk melanjutkan pendaftaran, Anda dikenakan biaya sebesar Rp.350.000.
                 </p>
             </div>
 
@@ -41,7 +41,7 @@
                 {{-- Deskripsi Pembayaran --}}
                 <p class="text-center text-base sm:text-lg font-semibold text-black leading-relaxed">
                     Silakan melakukan pembayaran sejumlah 
-                    <span class="text-[#72BF78]">Rp.xxx.xxx</span> 
+                    <span class="text-[#72BF78]">Rp.350.000</span> 
                     dan unggah bukti transfer di bawah ini:
                 </p>
 
