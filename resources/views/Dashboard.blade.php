@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PPDB Misbahussudur</title>
+  <title>PPDB Misbaahussuduur</title>
   @vite('resources/css/app.css')
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
@@ -20,7 +20,7 @@
                class="absolute w-[50px] h-[48px] left-[7px] top-[7px]">
         </div>
         <p class="text-white font-extrabold text-xl sm:text-2xl">
-          PPDB Misbahussudur
+          PPDB Misbaahussuduur
         </p>
       </div>
 
@@ -130,11 +130,11 @@
       <!-- Info Sekolah -->
       <div>
         <p class="font-bold text-xl mb-2">Informasi Sekolah</p>
-        <p class="font-bold">Daycare & PG Misbahussudur</p>
+        <p class="font-bold">Daycare & PG Misbaahussuduur</p>
         <address class="not-italic text-sm mb-3">
           Perumahan Puri Arsama, Blk. A No.1-2, Jatimulya, Kec. Cilodong, Kota Depok, Jawa Barat
         </address>
-        <p class="font-bold">TKIT & SDIT Misbahussudur</p>
+        <p class="font-bold">TKIT & SDIT Misbaahussuduur</p>
         <address class="not-italic text-sm">
           Jl. Perumahan Taman Raya Citayam No.12012 Blok E 4-5/9, Bojonggede, Kabupaten Bogor, Jawa Barat
         </address>

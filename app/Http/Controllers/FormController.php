@@ -6,6 +6,10 @@ use Illuminate\Http\Request;
 use App\Models\Pendaftaran;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use App\Exports\LaporanBayarForm;
+use Maatwebsite\Excel\Facades\Excel;
+
+
 
 
 class FormController extends Controller
@@ -26,6 +30,15 @@ class FormController extends Controller
             'jenis_kelamin' => ['required', Rule::in(['Laki-laki','Perempuan'])],
             'jenjang' => 'required',
             'alamat' => 'required|string',
+        ],[
+            'required' => ':attribute wajib diisi',
+        ], [
+            'nama_lengkap'  => 'Nama lengkap',
+            'tempat_lahir'  => 'Tempat lahir',
+            'tanggal_lahir' => 'Tanggal lahir',
+            'jenis_kelamin' => 'Jenis kelamin',
+            'jenjang'       => 'Jenjang',
+            'alamat'        => 'Alamat',
         ]);
 
        // Jika ID dikirim → update
@@ -76,10 +89,21 @@ class FormController extends Controller
         $pendaftaran = Pendaftaran::findOrFail($id);
 
         $data = $request->validate([
-            'no_kartu_keluarga' => 'required|digits_between:6,20',
+            'no_kartu_keluarga' => 'required|digits:16',
             'nama_ayah' => 'required|string|max:255',
             'nama_ibu' => 'required|string|max:255',
-            'no_tlp' => 'required|string|max:15',
+            'no_tlp' => 'required|string|digits_between:10,15',
+        ],[
+            // 🔴 PESAN ERROR
+            'required'               => ':attribute wajib diisi',
+            'digits'                 => ':attribute harus :digits digit',
+            'digits_between'         => ':attribute harus antara :min – :max digit',
+        ], [
+            // 🏷️ NAMA FIELD
+            'no_kartu_keluarga' => 'Nomor Kartu Keluarga',
+            'nama_ayah'        => 'Nama Ayah',
+            'nama_ibu'         => 'Nama Bunda',
+            'no_tlp'           => 'Nomor Telepon',
         ]);
 
         $pendaftaran->update($data);
@@ -99,18 +123,46 @@ class FormController extends Controller
         $pendaftaran = Pendaftaran::findOrFail($id);
 
         $rules = [
-            'akte_kelahiran' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
-            'kartu_keluarga' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
-            'ktp_ayah'       => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
-            'ktp_bunda'      => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
-            'pas_photo'      => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
-            'surat_sehat'    => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'akte_kelahiran' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'kartu_keluarga' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'ktp_ayah'       => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'ktp_bunda'      => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'pas_photo'      => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'surat_sehat'    => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
             'surat_pindah'   => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
         ];
 
-        $validated = $request->validate($rules);
 
-        $uploads = ['akte_kelahiran', 'kartu_keluarga', 'ktp_ayah', 'ktp_bunda', 'pas_photo', 'surat_sehat', 'surat_pindah'];
+        // 🔴 PESAN ERROR
+        $messages = [
+            'file'  => ':attribute harus berupa file',
+            'mimes' => ':attribute harus berformat JPG, PNG, atau PDF',
+            'max'   => ':attribute maksimal berukuran 2 MB',
+        ];
+
+        // 🏷️ NAMA FIELD (biar error rapi & manusiawi)
+        $attributes = [
+            'akte_kelahiran' => 'Akte Kelahiran',
+            'kartu_keluarga' => 'Kartu Keluarga',
+            'ktp_ayah'       => 'KTP Ayah',
+            'ktp_bunda'      => 'KTP Bunda',
+            'pas_photo'      => 'Pas Photo',
+            'surat_sehat'    => 'Surat Keterangan Sehat',
+            'surat_pindah'   => 'Surat Pindah Sekolah',
+        ];
+
+        // ✅ VALIDASI (LOGIC TETAP)
+        $validated = $request->validate($rules, $messages, $attributes);
+
+        $uploads = [
+            'akte_kelahiran',
+            'kartu_keluarga',
+            'ktp_ayah',
+            'ktp_bunda',
+            'pas_photo',
+            'surat_sehat',
+            'surat_pindah'
+        ];
 
         foreach ($uploads as $file) {
             if ($request->hasFile($file)) {
@@ -118,7 +170,10 @@ class FormController extends Controller
                 if ($pendaftaran->$file) {
                     Storage::disk('public')->delete($pendaftaran->$file);
                 }
-                $path = $request->file($file)->store('uploads/pendaftaran_'.$pendaftaran->id, 'public');
+
+                $path = $request->file($file)
+                    ->store('uploads/pendaftaran_'.$pendaftaran->id, 'public');
+
                 $pendaftaran->$file = $path;
             }
         }
@@ -127,6 +182,7 @@ class FormController extends Controller
 
         return redirect()->route('form4', $pendaftaran->id);
     }
+
 
     // ------ FORM4 (Bukti pembayaran) ------ 
     public function form4($id)
@@ -291,4 +347,23 @@ class FormController extends Controller
             'totalDiterima',
         ));
     }
+
+    public function laporan()
+    {
+        $pendaftaran = Pendaftaran::where('status', 'Diterima')
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('admin.laporan', compact('pendaftaran'));
+    }
+
+    public function exportLaporanBayarForm()
+    {
+        return Excel::download(
+            new LaporanBayarForm,
+            'laporan-bayar-form.xlsx'
+        );
+    }
+
+
 }

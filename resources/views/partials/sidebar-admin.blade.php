@@ -4,7 +4,7 @@
      style="background-image: url('{{ Vite::asset('resources/img/logo-misbah.png') }}')">
 </div>
 <div>
-<div class="font-semibold text-[20px]">PPDB Misbahussudur</div>
+<div class="font-semibold text-[20px]">PPDB Misbaahussuduur</div>
 </div>
 </div>
 
@@ -25,6 +25,13 @@
         variant="large" 
         :active="request()->routeIs('admin.dataPendaftar')">
         Data Pendaftaran
+    </x-menu-button>
+    <x-menu-button 
+        href="{{ route('admin.laporan') }}" 
+        icon="resources/img/logo-laporan.png" 
+        variant="large" 
+        :active="request()->routeIs('admin.laporan')">
+        Laporan
     </x-menu-button>
     <x-menu-button 
         href="{{ route('admin.dataMaster') }}" 

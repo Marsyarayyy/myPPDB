@@ -62,4 +62,12 @@
 
     Route::get('/bukti/{id}', [CekStatusController::class, 'bukti'])->name('bukti');
 
+    // ===== LAPORAN =====
+    Route::get('/admin/laporan', [FormController::class, 'laporan'])
+        ->name('admin.laporan');
+
+    Route::get('/admin/laporan/export', [FormController::class, 'exportLaporanBayarForm'])
+        ->name('admin.laporan.export');
+
     
+

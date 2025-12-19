@@ -34,6 +34,13 @@
                 </p>
             </div>
 
+            {{-- ALERT GLOBAL --}}
+            @if ($errors->any())
+                <div class="w-full bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded-lg">
+                    <strong>Perhatian!</strong> Silakan unggah dokumen yang wajib diisi.
+                </div>
+            @endif
+
             {{-- FORM --}}
             <form method="POST" action="{{ route('form3.store', $pendaftaran->id) }}" enctype="multipart/form-data" class="flex flex-col gap-6 w-full">
                 @csrf
@@ -84,11 +91,15 @@
                                 id="{{ $file['id'] }}" 
                                 name="{{ $file['id'] }}" 
                                 accept=".jpg,.jpeg,.png,.pdf"
-                                @if ($file['required']) required @endif
                                 class="hidden"
                                 onchange="updateFileName('{{ $file['id'] }}')"
                             >
                         </div>
+
+                        {{-- ERROR MESSAGE --}}
+                        @error($file['id'])
+                            <span class="text-red-500 text-sm mt-1">{{ $message }}</span>
+                        @enderror
                     </div>
                 @endforeach
 

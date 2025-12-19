@@ -89,13 +89,6 @@
                 :active="true">
                 Tambah Data
             </x-menu-button>
-
-            <button class="flex flex-row items-center justify-center gap-2 px-4 py-[3px] w-[108px] h-[42px]
-                bg-white border-[2px] border-[#72BF78] rounded-[10px]
-                text-[#72BF78] text-[16px] font-medium leading-[36px] 
-                transition-all duration-200 hover:bg-gray-100 hover:shadow-sm active:scale-[0.98]">
-                Export
-            </button>
         </div>
 
         <div class="overflow-x-auto">
