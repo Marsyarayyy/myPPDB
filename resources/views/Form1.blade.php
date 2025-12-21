@@ -77,10 +77,19 @@
                     <label for="tanggal_lahir" class="font-medium text-base sm:text-[16px]">
                         Tanggal Lahir <span class="text-red-500">*</span>
                     </label>
-                    <input type="date" id="tanggal_lahir" name="tanggal_lahir" value="{{ old('tanggal_lahir', $pendaftaran->tanggal_lahir ?? '') }}" 
+                    <input type="date"
+                        id="tanggal_lahir"
+                        name="tanggal_lahir"
+                        value="{{ old(
+                            'tanggal_lahir',
+                            isset($pendaftaran->tanggal_lahir)
+                                ? \Carbon\Carbon::parse($pendaftaran->tanggal_lahir)->format('Y-m-d')
+                                : ''
+                        ) }}"
                         class="w-full h-[48px] sm:h-[52px] px-4 rounded-lg bg-[#F6F6F6] 
-                               border border-transparent focus:outline-none 
-                               focus:border-[#72BF78] focus:ring-2 focus:ring-[#72BF78] transition">
+                                border border-transparent focus:outline-none 
+                                focus:border-[#72BF78] focus:ring-2 focus:ring-[#72BF78] transition">
+
                     @error('tanggal_lahir')
                         <p class="text-red-500 text-sm mt-1 error-text">{{ $message }}</p>
                     @enderror
@@ -159,7 +168,7 @@
                 {{-- BUTTONS --}}
                 <div class="flex flex-col sm:flex-row gap-4 mt-6 justify-end">
                     <x-menu-button 
-                    href="{{ route('dashboard') }}" 
+                    href="{{ route('landing') }}" 
                     variant="default" 
                     class="w-full sm:w-auto">
                     Kembali

@@ -48,7 +48,7 @@
             {{-- BUTTONS --}}
             <div class="flex flex-col sm:flex-row gap-4 justify-center mt-6">
                 <x-menu-button 
-                    href="{{ route('dashboard') }}" 
+                    href="{{ route('landing') }}" 
                     variant="default" 
                     class="w-full sm:w-auto">
                     Selesai

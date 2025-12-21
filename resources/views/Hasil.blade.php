@@ -63,7 +63,7 @@
         <div class="flex flex-col sm:flex-row gap-4 justify-end w-full mt-4">
 
             <x-menu-button  
-                href="{{ route('dashboard') }}" 
+                href="{{ route('landing') }}" 
                 variant="default">
                 Kembali
             </x-menu-button>
