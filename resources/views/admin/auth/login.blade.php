@@ -8,7 +8,7 @@
 <body class="min-h-screen flex">
 
     <!-- LEFT SIDE (Branding) -->
-    <div class="hidden md:flex w-1/2 bg-green-600 items-center justify-center text-white">
+    <div class="hidden md:flex w-1/2 bg-[#72BF78] items-center justify-center text-white">
         <div class="text-center px-10">
             <h1 class="text-4xl font-bold mb-4">PPDB Misbaahussuduur</h1>
             <p class="text-lg opacity-90">
@@ -48,7 +48,7 @@
             </div>
 
             <button type="submit"
-                    class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition">
+                    class="w-full bg-[#72BF78] text-white py-2 rounded hover:bg-[#5fa566] transition">
                 Login
             </button>
         </form>
