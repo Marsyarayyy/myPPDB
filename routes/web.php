@@ -110,4 +110,13 @@ Route::prefix('admin')->middleware('auth')->group(function () {
 
     Route::get('/laporan/export', [FormController::class, 'exportLaporanBayarForm'])
         ->name('admin.laporan.export');
+
+    // LAPORAN PENDAFTARAN (dengan filter)
+    Route::get('/laporan/pendaftaran', [FormController::class, 'laporanPendaftaran'])
+        ->name('admin.laporan.pendaftaran');
+
+    // EXPORT LAPORAN PENDAFTARAN (berdasarkan filter)
+    Route::get('/laporan/pendaftaran/export', [FormController::class, 'exportLaporanPendaftaran'])
+        ->name('admin.laporan.pendaftaran.export');
+    
 });
