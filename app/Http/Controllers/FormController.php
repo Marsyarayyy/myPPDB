@@ -348,15 +348,6 @@ class FormController extends Controller
         ));
     }
 
-    public function laporan()
-    {
-        $pendaftaran = Pendaftaran::where('status', 'Diterima')
-            ->orderBy('created_at', 'desc')
-            ->get();
-
-        return view('admin.laporan', compact('pendaftaran'));
-    }
-
     public function exportLaporanBayarForm()
     {
         return Excel::download(
@@ -365,5 +356,57 @@ class FormController extends Controller
         );
     }
 
+    public function laporan(Request $request)
+    {
+        $jenis = $request->get('jenis', 'pendaftaran');
+        $search = $request->search;
+        $tahunAjaran = $request->tahun;
+
+        $query = Pendaftaran::query()
+            ->where('status', 'Diterima');
+
+        // FILTER SEARCH
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_lengkap', 'like', "%$search%")
+                ->orWhere('unique_code', 'like', "%$search%");
+            });
+        }
+
+        // FILTER TAHUN AJARAN (KHUSUS PENDAFTARAN)
+        if ($jenis === 'pendaftaran' && $tahunAjaran) {
+            $query->where('unique_code', 'like', "%-{$tahunAjaran}-%");
+        }
+
+        $pendaftaran = $query
+            ->orderBy('jenjang')          // 🔥 urut jenjang dulu
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        // LIST TAHUN AJARAN (AMAN, SELALU ADA)
+        $listTahun = Pendaftaran::selectRaw("
+            SUBSTRING_INDEX(SUBSTRING_INDEX(unique_code,'-',2),'-',-1) as tahun
+        ")
+            ->distinct()
+            ->orderBy('tahun', 'desc')
+            ->pluck('tahun');
+
+        return view('admin.laporan', compact(
+            'pendaftaran',
+            'jenis',
+            'search',
+            'tahunAjaran',
+            'listTahun'
+        ));
+    }
+    public function exportLaporanPendaftaran(Request $request)
+    {
+        $tahunAjaran = $request->tahun;
+
+        return Excel::download(
+            new \App\Exports\LaporanPendaftaranExport($tahunAjaran),
+            'laporan-pendaftaran-' . ($tahunAjaran ?? 'semua') . '.xlsx'
+        );
+    }
 
 }
