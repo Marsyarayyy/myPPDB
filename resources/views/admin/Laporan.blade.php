@@ -61,39 +61,62 @@
     {{-- TABLE CARD --}}
     <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
 
-        {{-- FILTER TAHUN AJARAN --}}
-        <form method="GET" class="flex gap-3 items-center mb-4">
-            <input type="hidden" name="jenis" value="{{ $currentLaporan }}">
+    {{-- FILTER + EXPORT BAR --}}
+<div class="flex justify-between items-center mb-4">
 
-            <select name="tahun" class="border rounded px-3 py-2">
-                <option value="">Semua Tahun Ajaran</option>
-                @foreach ($listTahun as $tahun)
-                    <option value="{{ $tahun }}" {{ $tahunAjaran == $tahun ? 'selected' : '' }}>
-                        {{ $tahun }}
-                    </option>
-                @endforeach
-            </select>
+    {{-- FILTER --}}
+    <form method="GET" class="flex items-center gap-3">
+        <input type="hidden" name="jenis" value="{{ $currentLaporan }}">
 
-            @if($currentLaporan === 'pendaftaran' && $tahunAjaran)
-                <a href="{{ route('admin.laporan.pendaftaran.export', ['tahun' => $tahunAjaran]) }}"
-                class="ml-auto border border-green-600 text-green-600 px-4 py-2 rounded">
-                    Export
-                </a>
-            @endif
-        </form>
+        <select name="tahun"
+            onchange="this.form.submit()"
+            class="border rounded-lg px-3 py-2 text-sm">
+            <option value="">Semua Tahun Ajaran</option>
+            @foreach ($listTahun as $tahun)
+                <option value="{{ $tahun }}" {{ $tahunAjaran == $tahun ? 'selected' : '' }}>
+                    {{ $tahun }}
+                </option>
+            @endforeach
+        </select>
+    </form>
+
+    {{-- EXPORT --}}
+    @if($currentLaporan === 'pendaftaran' && $tahunAjaran)
+        <a href="{{ route('admin.laporan.pendaftaran.export', [
+                'tahun' => $tahunAjaran,
+                'jenis' => 'pendaftaran'
+            ]) }}"
+            class="flex items-center justify-center px-4 h-[42px]
+            border-2 border-[#72BF78] rounded-[10px]
+            text-[#72BF78] text-[16px] font-medium
+            transition hover:bg-gray-100 active:scale-[0.98]">
+            Export
+        </a>
+    @endif
+
+    @if($currentLaporan === 'pembayaran')
+        <a href="{{ route('admin.laporan.export', ['jenis' => 'pembayaran']) }}"
+            class="flex items-center justify-center px-4 h-[42px]
+            border-2 border-[#72BF78] rounded-[10px]
+            text-[#72BF78] text-[16px] font-medium
+            transition hover:bg-gray-100 active:scale-[0.98]">
+            Export
+        </a>
+    @endif
+</div>
 
         {{-- BUTTON EXPORT --}}
         @if($currentLaporan === 'pembayaran')
-        <div class="flex justify-end mb-4 pb-3">
-            <a href="{{ route('admin.laporan.export', ['jenis' => 'pembayaran']) }}"
-                class="flex flex-row items-center justify-center gap-2 px-4 py-[3px] w-[108px] h-[42px]
-                bg-white border-[2px] border-[#72BF78] rounded-[10px]
-                text-[#72BF78] text-[16px] font-medium leading-[36px] 
-                transition-all duration-200 hover:bg-gray-100 hover:shadow-sm active:scale-[0.98]">
-                Export
-            </a>
-        </div>
-        @endif
+<div class="flex justify-end mb-4 pb-3">
+    <a href="{{ route('admin.laporan.export', ['jenis' => 'pembayaran']) }}"
+        class="flex flex-row items-center justify-center gap-2 px-4 py-[3px] w-[108px] h-[42px]
+        bg-white border-[2px] border-[#72BF78] rounded-[10px]
+        text-[#72BF78] text-[16px] font-medium leading-[36px] 
+        transition-all duration-200 hover:bg-gray-100 hover:shadow-sm active:scale-[0.98]">
+        Export
+    </a>
+</div>
+@endif
 
 
         <div class="overflow-x-auto">
